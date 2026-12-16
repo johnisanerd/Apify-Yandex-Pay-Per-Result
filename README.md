@@ -4,12 +4,12 @@
 
 > One flat fee per page of results, every result type included. The developer-friendly way to use the Yandex Search API.
 
-**Actor page:** [apify.com/johnvc/yandex-scrape-yandex-search-results-at-scale---per-result](https://apify.com/johnvc/yandex-scrape-yandex-search-results-at-scale---per-result?fpr=9n7kx3)
-**Input schema:** [apify.com/johnvc/yandex-scrape-yandex-search-results-at-scale---per-result/input-schema](https://apify.com/johnvc/yandex-scrape-yandex-search-results-at-scale---per-result/input-schema?fpr=9n7kx3)
+**Actor page:** [apify.com/johnvc/Scrape-Yandex](https://apify.com/johnvc/Scrape-Yandex?fpr=9n7kx3)
+**Input schema:** [apify.com/johnvc/Scrape-Yandex/input-schema](https://apify.com/johnvc/Scrape-Yandex/input-schema?fpr=9n7kx3)
 
 This Yandex Search API bills a one-time Search Start fee per run plus a flat fee per page of results, so cost scales with the number of pages you fetch, not with how many result types you enable. It queries Yandex, the dominant search engine across Russia and several Eastern European and Central Asian markets, and returns clean, structured JSON, one item per result type per page. Each item carries the search parameters, result counts, and arrays for organic results, ads, knowledge graph, inline images, and inline videos. Supports regional domains, language and region targeting, and pagination.
 
-> This Actor was originally billed per result and keeps "per-result" in its URL and this repo name so existing links keep working. It now bills per page, at the same prices as our other Yandex listing, [Scrape Yandex](https://apify.com/johnvc/Scrape-Yandex?fpr=9n7kx3).
+> This example now calls [Scrape Yandex](https://apify.com/johnvc/Scrape-Yandex?fpr=9n7kx3). The per-result Yandex listing this repo was named after is deprecated and merged into Scrape Yandex: same engine, same inputs, same output fields. The repo keeps its old name so existing links keep working.
 
 ## Video Walkthrough
 
@@ -169,7 +169,7 @@ Each page item echoes the search parameters and result counts, lists every organ
 You can load the Yandex Search API as an MCP tool so assistants call it for you. The MCP server URL preloads just this one Actor:
 
 ```
-https://mcp.apify.com/?tools=actors,docs,johnvc/yandex-scrape-yandex-search-results-at-scale---per-result
+https://mcp.apify.com/?tools=actors,docs,johnvc/Scrape-Yandex
 ```
 
 Authenticate with OAuth in the browser when offered, or with your Apify API token (the same `APIFY_API_TOKEN` used by the Python example). Get a token at https://console.apify.com/settings/integrations and a free Apify account at https://apify.com?fpr=9n7kx3 .
@@ -193,7 +193,7 @@ Cowork is the desktop app's automation mode. To give it the Yandex Search API as
       "args": [
         "-y",
         "mcp-remote",
-        "https://mcp.apify.com/?tools=actors,docs,johnvc/yandex-scrape-yandex-search-results-at-scale---per-result"
+        "https://mcp.apify.com/?tools=actors,docs,johnvc/Scrape-Yandex"
       ]
     }
   }
@@ -214,14 +214,14 @@ Claude Code is the command-line tool. Add the Actor's MCP server with one comman
 
 ```bash
 claude mcp add --transport http apify \
-  "https://mcp.apify.com/?tools=actors,docs,johnvc/yandex-scrape-yandex-search-results-at-scale---per-result"
+  "https://mcp.apify.com/?tools=actors,docs,johnvc/Scrape-Yandex"
 ```
 
 To use a token instead of browser OAuth:
 
 ```bash
 claude mcp add --transport http apify \
-  "https://mcp.apify.com/?tools=actors,docs,johnvc/yandex-scrape-yandex-search-results-at-scale---per-result" \
+  "https://mcp.apify.com/?tools=actors,docs,johnvc/Scrape-Yandex" \
   --header "Authorization: Bearer YOUR_APIFY_TOKEN"
 ```
 
@@ -237,9 +237,9 @@ Claude Code MCP docs: https://code.claude.com/docs/en/mcp
 On claude.ai you add Apify as a connector, then enable just this Actor's tool.
 
 1. Go to **Settings → Connectors → Browse connectors** and search for **Apify MCP server**. Install it (enable or update if prompted).
-2. When connecting, authenticate with your Apify API token, and enable the tool `johnvc/yandex-scrape-yandex-search-results-at-scale---per-result`.
+2. When connecting, authenticate with your Apify API token, and enable the tool `johnvc/Scrape-Yandex`.
 3. In any chat, open **+ → Connectors** and turn on **Apify**.
-4. Alternatively, choose **Add custom connector** and paste the full MCP URL `https://mcp.apify.com/?tools=actors,docs,johnvc/yandex-scrape-yandex-search-results-at-scale---per-result`, using OAuth when prompted.
+4. Alternatively, choose **Add custom connector** and paste the full MCP URL `https://mcp.apify.com/?tools=actors,docs,johnvc/Scrape-Yandex`, using OAuth when prompted.
 5. Ask Claude to run the Yandex Search API.
 
 Open Claude on the web: https://claude.ai/referral/uIlpa7nPLg
@@ -256,7 +256,7 @@ Cursor reads MCP servers from a project file at `.cursor/mcp.json`.
 {
   "mcpServers": {
     "apify": {
-      "url": "https://mcp.apify.com/?tools=actors,docs,johnvc/yandex-scrape-yandex-search-results-at-scale---per-result"
+      "url": "https://mcp.apify.com/?tools=actors,docs,johnvc/Scrape-Yandex"
     }
   }
 }
@@ -268,7 +268,7 @@ Cursor reads MCP servers from a project file at `.cursor/mcp.json`.
 {
   "mcpServers": {
     "apify": {
-      "url": "https://mcp.apify.com/?tools=actors,docs,johnvc/yandex-scrape-yandex-search-results-at-scale---per-result",
+      "url": "https://mcp.apify.com/?tools=actors,docs,johnvc/Scrape-Yandex",
       "headers": { "Authorization": "Bearer YOUR_APIFY_TOKEN" }
     }
   }
@@ -289,7 +289,7 @@ ChatGPT connects to the Apify MCP server through Developer mode (available on Ch
 1. Click your profile icon, then go to **Settings > Apps**. If you do not see a **Create app** button, open **Advanced settings** and enable **Developer mode**.
 2. Click **Create app** and fill out the form:
    - **Name:** Apify
-   - **MCP Server URL:** `https://mcp.apify.com/?tools=actors,docs,johnvc/yandex-scrape-yandex-search-results-at-scale---per-result`
+   - **MCP Server URL:** `https://mcp.apify.com/?tools=actors,docs,johnvc/Scrape-Yandex`
    - **Authentication:** OAuth
 3. Click **Create** and authorize the connection with Apify.
 4. To use the app in a conversation, click **+** in the chat, choose **Developer mode**, and select **Apify**.
@@ -306,17 +306,17 @@ More help: https://docs.apify.com/platform/integrations/mcp
 
 Ready-to-run examples on the Apify Store.
 
-- [Export Yandex Search Results to CSV](https://apify.com/johnvc/yandex-scrape-yandex-search-results-at-scale---per-result/examples/export-yandex-search-results-to-csv?fpr=9n7kx3)
+- [Scrape Yandex examples](https://apify.com/johnvc/Scrape-Yandex/examples?fpr=9n7kx3)
 
 <!-- ask-ai:start -->
 ## 🤖 Ask an AI assistant about this Actor
 
 Open a ready-to-send prompt about the Yandex Search API in the AI of your choice:
 
-- 💬 [ChatGPT](https://chatgpt.com/?q=Using%20the%20Yandex%20Search%20API%20on%20Apify%20%28https://apify.com/johnvc/yandex-scrape-yandex-search-results-at-scale---per-result?fpr=9n7kx3%29%2C%20walk%20me%20through%20this%20use%20case:%20%22Get%20Yandex%20SERP%20data%20in%20Claude%20via%20MCP%22.%20Show%20me%20the%20input%20JSON%2C%20the%20output%20fields%2C%20and%20how%20to%20automate%20it%20with%20the%20API%20or%20MCP.)
-- 🧠 [Claude](https://claude.ai/new?q=Using%20the%20Yandex%20Search%20API%20on%20Apify%20%28https://apify.com/johnvc/yandex-scrape-yandex-search-results-at-scale---per-result?fpr=9n7kx3%29%2C%20walk%20me%20through%20this%20use%20case:%20%22Get%20Yandex%20SERP%20data%20in%20Claude%20via%20MCP%22.%20Show%20me%20the%20input%20JSON%2C%20the%20output%20fields%2C%20and%20how%20to%20automate%20it%20with%20the%20API%20or%20MCP.)
-- 🔍 [Perplexity](https://www.perplexity.ai/search?q=Using%20the%20Yandex%20Search%20API%20on%20Apify%20%28https://apify.com/johnvc/yandex-scrape-yandex-search-results-at-scale---per-result?fpr=9n7kx3%29%2C%20walk%20me%20through%20this%20use%20case:%20%22Get%20Yandex%20SERP%20data%20in%20Claude%20via%20MCP%22.%20Show%20me%20the%20input%20JSON%2C%20the%20output%20fields%2C%20and%20how%20to%20automate%20it%20with%20the%20API%20or%20MCP.)
-- 🅒 [Copilot](https://copilot.microsoft.com/?q=Using%20the%20Yandex%20Search%20API%20on%20Apify%20%28https://apify.com/johnvc/yandex-scrape-yandex-search-results-at-scale---per-result?fpr=9n7kx3%29%2C%20walk%20me%20through%20this%20use%20case:%20%22Get%20Yandex%20SERP%20data%20in%20Claude%20via%20MCP%22.%20Show%20me%20the%20input%20JSON%2C%20the%20output%20fields%2C%20and%20how%20to%20automate%20it%20with%20the%20API%20or%20MCP.)
+- 💬 [ChatGPT](https://chatgpt.com/?q=Using%20the%20Yandex%20Search%20API%20on%20Apify%20%28https://apify.com/johnvc/Scrape-Yandex?fpr=9n7kx3%29%2C%20walk%20me%20through%20this%20use%20case:%20%22Get%20Yandex%20SERP%20data%20in%20Claude%20via%20MCP%22.%20Show%20me%20the%20input%20JSON%2C%20the%20output%20fields%2C%20and%20how%20to%20automate%20it%20with%20the%20API%20or%20MCP.)
+- 🧠 [Claude](https://claude.ai/new?q=Using%20the%20Yandex%20Search%20API%20on%20Apify%20%28https://apify.com/johnvc/Scrape-Yandex?fpr=9n7kx3%29%2C%20walk%20me%20through%20this%20use%20case:%20%22Get%20Yandex%20SERP%20data%20in%20Claude%20via%20MCP%22.%20Show%20me%20the%20input%20JSON%2C%20the%20output%20fields%2C%20and%20how%20to%20automate%20it%20with%20the%20API%20or%20MCP.)
+- 🔍 [Perplexity](https://www.perplexity.ai/search?q=Using%20the%20Yandex%20Search%20API%20on%20Apify%20%28https://apify.com/johnvc/Scrape-Yandex?fpr=9n7kx3%29%2C%20walk%20me%20through%20this%20use%20case:%20%22Get%20Yandex%20SERP%20data%20in%20Claude%20via%20MCP%22.%20Show%20me%20the%20input%20JSON%2C%20the%20output%20fields%2C%20and%20how%20to%20automate%20it%20with%20the%20API%20or%20MCP.)
+- 🅒 [Copilot](https://copilot.microsoft.com/?q=Using%20the%20Yandex%20Search%20API%20on%20Apify%20%28https://apify.com/johnvc/Scrape-Yandex?fpr=9n7kx3%29%2C%20walk%20me%20through%20this%20use%20case:%20%22Get%20Yandex%20SERP%20data%20in%20Claude%20via%20MCP%22.%20Show%20me%20the%20input%20JSON%2C%20the%20output%20fields%2C%20and%20how%20to%20automate%20it%20with%20the%20API%20or%20MCP.)
 <!-- ask-ai:end -->
 
 Last Updated: 2026.12.13

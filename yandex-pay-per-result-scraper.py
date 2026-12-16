@@ -65,7 +65,7 @@ run_input = {
 # }
 
 print(f"Searching Yandex for: {run_input['text']}")
-run = client.actor("johnvc/yandex-scrape-yandex-search-results-at-scale---per-result").call(run_input=run_input)
+run = client.actor("johnvc/Scrape-Yandex").call(run_input=run_input)
 
 if run is None:
     raise SystemExit("The Actor run did not start. Check your API token and inputs.")

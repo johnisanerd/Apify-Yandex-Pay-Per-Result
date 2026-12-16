@@ -4,12 +4,12 @@
 
 > Одна фиксированная цена за страницу выдачи, все типы результатов включены. Удобный для разработчиков способ работать с Yandex Search API.
 
-**Страница актора:** [apify.com/johnvc/yandex-scrape-yandex-search-results-at-scale---per-result](https://apify.com/johnvc/yandex-scrape-yandex-search-results-at-scale---per-result?fpr=9n7kx3)
-**Схема ввода:** [apify.com/johnvc/yandex-scrape-yandex-search-results-at-scale---per-result/input-schema](https://apify.com/johnvc/yandex-scrape-yandex-search-results-at-scale---per-result/input-schema?fpr=9n7kx3)
+**Страница актора:** [apify.com/johnvc/Scrape-Yandex](https://apify.com/johnvc/Scrape-Yandex?fpr=9n7kx3)
+**Схема ввода:** [apify.com/johnvc/Scrape-Yandex/input-schema](https://apify.com/johnvc/Scrape-Yandex/input-schema?fpr=9n7kx3)
 
 Этот Yandex Search API тарифицируется так: разовая плата за запуск поиска (Search Start) плюс фиксированная плата за каждую страницу выдачи, поэтому стоимость зависит от числа запрошенных страниц, а не от количества включённых типов результатов. Он выполняет запросы к Яндексу - ведущему поисковику в России и ряде рынков Восточной Европы и Центральной Азии - и возвращает чистый структурированный JSON, по одному элементу на каждый тип результата на странице. Каждый элемент содержит параметры поиска, счётчики результатов и массивы для органики, рекламы, графа знаний, изображений и видео. Поддерживаются региональные домены, таргетинг по языку и региону и пагинация.
 
-> Изначально этот актор тарифицировался за результат, поэтому в его URL и в названии этого репозитория осталось "per-result", чтобы существующие ссылки продолжали работать. Сейчас оплата идёт за страницу, по тем же ценам, что и у нашего второго актора для Яндекса, [Scrape Yandex](https://apify.com/johnvc/Scrape-Yandex?fpr=9n7kx3).
+> Этот пример теперь вызывает [Scrape Yandex](https://apify.com/johnvc/Scrape-Yandex?fpr=9n7kx3). Актор Яндекса с "per-result" в URL, в честь которого назван репозиторий, устарел и объединён со Scrape Yandex: тот же движок, те же входные параметры и те же поля на выходе. Название репозитория осталось прежним, чтобы существующие ссылки продолжали работать.
 
 ## Видеообзор
 
@@ -169,7 +169,7 @@ uv run python yandex-pay-per-result-scraper.py
 Вы можете подключить Yandex Search API как инструмент MCP, чтобы ассистенты вызывали его за вас. URL сервера MCP предзагружает только этот актор:
 
 ```
-https://mcp.apify.com/?tools=actors,docs,johnvc/yandex-scrape-yandex-search-results-at-scale---per-result
+https://mcp.apify.com/?tools=actors,docs,johnvc/Scrape-Yandex
 ```
 
 Авторизуйтесь через OAuth в браузере, когда будет предложено, или с помощью токена API Apify (тот же `APIFY_API_TOKEN`, что и в примере на Python). Получите токен на https://console.apify.com/settings/integrations и бесплатный аккаунт Apify на https://apify.com?fpr=9n7kx3 .
@@ -193,7 +193,7 @@ Cowork - это режим автоматизации в десктоп-прил
       "args": [
         "-y",
         "mcp-remote",
-        "https://mcp.apify.com/?tools=actors,docs,johnvc/yandex-scrape-yandex-search-results-at-scale---per-result"
+        "https://mcp.apify.com/?tools=actors,docs,johnvc/Scrape-Yandex"
       ]
     }
   }
@@ -214,14 +214,14 @@ Claude Code - это инструмент командной строки. До�
 
 ```bash
 claude mcp add --transport http apify \
-  "https://mcp.apify.com/?tools=actors,docs,johnvc/yandex-scrape-yandex-search-results-at-scale---per-result"
+  "https://mcp.apify.com/?tools=actors,docs,johnvc/Scrape-Yandex"
 ```
 
 Чтобы использовать токен вместо OAuth в браузере:
 
 ```bash
 claude mcp add --transport http apify \
-  "https://mcp.apify.com/?tools=actors,docs,johnvc/yandex-scrape-yandex-search-results-at-scale---per-result" \
+  "https://mcp.apify.com/?tools=actors,docs,johnvc/Scrape-Yandex" \
   --header "Authorization: Bearer YOUR_APIFY_TOKEN"
 ```
 
@@ -237,9 +237,9 @@ claude mcp add --transport http apify \
 На claude.ai вы добавляете Apify как коннектор, затем включаете инструмент именно этого актора.
 
 1. Перейдите в **Settings → Connectors → Browse connectors** и найдите **Apify MCP server**. Установите его (включите или обновите при необходимости).
-2. При подключении авторизуйтесь токеном API Apify и включите инструмент `johnvc/yandex-scrape-yandex-search-results-at-scale---per-result`.
+2. При подключении авторизуйтесь токеном API Apify и включите инструмент `johnvc/Scrape-Yandex`.
 3. В любом чате откройте **+ → Connectors** и включите **Apify**.
-4. Или выберите **Add custom connector** и вставьте полный URL MCP `https://mcp.apify.com/?tools=actors,docs,johnvc/yandex-scrape-yandex-search-results-at-scale---per-result`, пройдя OAuth при запросе.
+4. Или выберите **Add custom connector** и вставьте полный URL MCP `https://mcp.apify.com/?tools=actors,docs,johnvc/Scrape-Yandex`, пройдя OAuth при запросе.
 5. Попросите Claude запустить Yandex Search API.
 
 Откройте Claude в браузере: https://claude.ai/referral/uIlpa7nPLg
@@ -256,7 +256,7 @@ Cursor читает серверы MCP из файла проекта `.cursor/m
 {
   "mcpServers": {
     "apify": {
-      "url": "https://mcp.apify.com/?tools=actors,docs,johnvc/yandex-scrape-yandex-search-results-at-scale---per-result"
+      "url": "https://mcp.apify.com/?tools=actors,docs,johnvc/Scrape-Yandex"
     }
   }
 }
@@ -268,7 +268,7 @@ Cursor читает серверы MCP из файла проекта `.cursor/m
 {
   "mcpServers": {
     "apify": {
-      "url": "https://mcp.apify.com/?tools=actors,docs,johnvc/yandex-scrape-yandex-search-results-at-scale---per-result",
+      "url": "https://mcp.apify.com/?tools=actors,docs,johnvc/Scrape-Yandex",
       "headers": { "Authorization": "Bearer YOUR_APIFY_TOKEN" }
     }
   }
@@ -289,7 +289,7 @@ ChatGPT подключается к серверу Apify MCP через режи
 1. Нажмите на иконку профиля, затем перейдите в **Settings > Apps**. Если нет кнопки **Create app**, откройте **Advanced settings** и включите **Developer mode**.
 2. Нажмите **Create app** и заполните форму:
    - **Name:** Apify
-   - **MCP Server URL:** `https://mcp.apify.com/?tools=actors,docs,johnvc/yandex-scrape-yandex-search-results-at-scale---per-result`
+   - **MCP Server URL:** `https://mcp.apify.com/?tools=actors,docs,johnvc/Scrape-Yandex`
    - **Authentication:** OAuth
 3. Нажмите **Create** и авторизуйте подключение к Apify.
 4. Чтобы использовать приложение в диалоге, нажмите **+** в чате, выберите **Developer mode** и затем **Apify**.
